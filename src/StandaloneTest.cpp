@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <fstream>
+#include <iterator>
 #include <vector>
 #include "AsepriteParser.h"
 #include "PreviewWindow.h"

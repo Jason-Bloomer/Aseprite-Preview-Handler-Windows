@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <shlobj.h>
 #include <atomic>
+#include <new>
 #include <string>
 #include "Guid.h"
 #include "ClassFactory.h"

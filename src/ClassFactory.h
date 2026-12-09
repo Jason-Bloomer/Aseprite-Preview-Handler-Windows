@@ -1,6 +1,7 @@
 #pragma once
 #include <unknwn.h>
 #include <atomic>
+#include <new>
 #include "PreviewHandler.h"
 
 extern std::atomic<long> g_dllRefCount;

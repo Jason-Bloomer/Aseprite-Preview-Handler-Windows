@@ -1,6 +1,7 @@
 #include "PreviewWindow.h"
 #include <windowsx.h>
 #include <algorithm>
+#include <iterator>
 #include <cmath>
 #include <cstdio>
 #include <string>
@@ -250,9 +251,9 @@ void PreviewWindow::layoutControls() noexcept {
     if (!m_hwnd) return;
     RECT rc{}; GetClientRect(m_hwnd, &rc);
     int w = rc.right - rc.left, h = rc.bottom - rc.top;
-    const int pad = 4, btnH = 22;
+    constexpr int pad = 4, btnH = 22;
     int y1 = 4, x = pad;
-    auto place = [&](HWND ctrl, int cw, int y, int ch = btnH) {
+    auto place = [&](HWND ctrl, int cw, int y, int ch = 22) {
         if (!ctrl) return;
         MoveWindow(ctrl, x, y, cw, ch, TRUE);
         x += cw + pad;
