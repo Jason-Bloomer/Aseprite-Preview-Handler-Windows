@@ -70,6 +70,7 @@ private:
     POINT  m_lastMouse{};
     RECT   m_viewportRect{}, m_footerRect{}, m_scrubTrackRect{};
 
+    static void ensureWindowClassRegistered() noexcept;
     static LRESULT CALLBACK StaticWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
     LRESULT WndProc(UINT msg, WPARAM wParam, LPARAM lParam);
 

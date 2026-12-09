@@ -22,6 +22,7 @@ target_link_libraries(AsepritePreviewHandler PRIVATE
     user32
     gdi32
     ole32
+    uuid
     shell32
     shlwapi
     advapi32

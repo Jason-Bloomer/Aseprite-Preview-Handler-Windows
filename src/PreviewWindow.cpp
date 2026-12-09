@@ -66,7 +66,9 @@ inline void ApplyStyleFilter(uint8_t& r, uint8_t& g, uint8_t& b, uint8_t& a,
     }
 }
 
-void EnsureWindowClassRegistered() noexcept {
+} // namespace
+
+void PreviewWindow::ensureWindowClassRegistered() noexcept {
     static bool registered = false;
     if (registered) return;
     WNDCLASSEXW wc{};
@@ -78,14 +80,13 @@ void EnsureWindowClassRegistered() noexcept {
     wc.lpszClassName = kWindowClassName;
     if (RegisterClassExW(&wc) || GetLastError() == ERROR_CLASS_ALREADY_EXISTS) registered = true;
 }
-} // namespace
 
 bool PreviewWindow::Create(HWND parent, const RECT& bounds, const Aseprite::Document* doc) {
     Destroy();
     if (!parent || !doc || !doc->isLoaded()) return false;
     m_doc = doc;
     m_settings.Load();
-    EnsureWindowClassRegistered();
+    ensureWindowClassRegistered();
 
     m_uiFont = CreateFontW(-12, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
         DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
