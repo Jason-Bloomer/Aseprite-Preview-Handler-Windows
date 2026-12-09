@@ -1,0 +1,61 @@
+name: Build Aseprite Preview Handler
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-x64:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure CMake (x64)
+        run: cmake -B build -A x64 .
+
+      - name: Build Release binaries
+        run: cmake --build build --config Release --parallel
+
+      - name: Stage release package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build/Release/AsepritePreviewHandler.dll dist/
+          Copy-Item build/Release/AsepritePreviewTest.exe dist/
+          Copy-Item README.md dist/
+
+          # Generate portable register/unregister scripts pointing to the DLL next to them
+          '@echo off
+          regsvr32 "%~dp0AsepritePreviewHandler.dll"
+          ' | Set-Content -Encoding ASCII dist/register.bat
+
+          '@echo off
+          regsvr32 /u "%~dp0AsepritePreviewHandler.dll"
+          ' | Set-Content -Encoding ASCII dist/unregister.bat
+
+          Compress-Archive -Path dist/* -DestinationPath AsepritePreviewHandler-win-x64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: AsepritePreviewHandler-win-x64
+          path: dist/
+          if-no-files-found: error
+
+      - name: Create GitHub Release (on version tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${{ github.ref_name }}" AsepritePreviewHandler-win-x64.zip `
+            --title "${{ github.ref_name }}" `
+            --generate-notes
